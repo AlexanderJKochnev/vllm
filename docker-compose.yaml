@@ -52,18 +52,6 @@ services:
               count: 1
               capabilities: [gpu]
     restart: unless-stopped
-  
-  # Это просто заглушка, чтобы формально "добавить сервис".
-  # Реально адаптер запускается внутри vllm-server.
-  lora-adapter-init:
-    image: alpine
-    container_name: lora-adapter-init
-    command: echo "LoRA adapter is mounted and served by vllm-server via --lora-modules"
-    depends_on:
-      - vllm-server
-    networks:
-      - vllm_network
-    restart: "no"
 
 networks:
   vllm_network:
