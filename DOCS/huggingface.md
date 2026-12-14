@@ -13,3 +13,8 @@ uvx --from huggingface_hub hf download Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4 --loca
 RedHatAI/Mistral-Nemo-Instruct-2407-quantized.w4a16
 
 uvx --from huggingface_hub hf download RedHatAI/Mistral-Nemo-Instruct-2407-quantized.w4a16 --local-dir /mnt/hdd_data/@named_volumes/vllm_node/models/Mistral-Nemo-Instruct-2407-quantized
+
+uvx hf download cointegrated/LaBSE-en-ru --local-dir /mnt/hdd_data/@named_volumes/vllm_node/models/LaBSE-en-ru-coi
+
+intfloat/multilingual-e5-large
+uvx hf download intfloat/multilingual-e5-large --local-dir /mnt/hdd_data/@named_volumes/vllm_node/models/multilingual-e5-large
