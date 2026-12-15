@@ -36,7 +36,7 @@ services:
       --model /model
       --quantization compressed-tensors
       --dtype bfloat16
-      --kv-cache-dtype fp8
+      --cpu-offload-gb 2
       --gpu-memory-utilization 0.94
       --max-model-len 16384
       --max-num-seqs 2
