@@ -39,7 +39,7 @@ services:
       --gpu-memory-utilization 0.92
       --max-model-len 16384
       --max-num-seqs 6
-      --max-num-batched-tokens 4096
+      --max-num-batched-tokens 16384
       --enable-prefix-caching
       --trust-remote-code
       --disable-log-requests
