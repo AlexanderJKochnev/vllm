@@ -44,6 +44,7 @@ services:
       --disable-log-stats
       --enable-chunked-prefill
       --limit-mm-per-prompt '{"image": 0}'
+      --enforce-eager
     deploy:
       resources:
         reservations:
