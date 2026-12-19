@@ -1,0 +1,62 @@
+services:
+  vllm-server:
+    image: vllm:local
+    # image: vllm/vllm-openai:v0.8.5
+    container_name: vllm-node
+    runtime: nvidia
+    environment:
+      - VLLM_USE_MODELSCOPE=false
+      - VLLM_USE_V1=0
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+      - HF_TOKEN=${HF_TOKEN}
+      - HF_DEBUG=1
+      # - HF_ENDPOINT=https://hf-mirror.com
+      - NO_PROXY=localhost,127.0.0.1,.local,.abc8888.ru,172.0.0.0/8,huggingface.co,cdn-lfs.huggingface.co,.huggingface.co
+      - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+    # ports:
+    #   - "127.0.0.1:8000:8000"
+    volumes:
+      # - /mnt/hdd_data/volumes/vllm_node/models:/root/.cache/huggingface
+      # - ${BIND_VOLUMES}/vllm_node/models/Qwen2.5-7B-GPTQ:/model
+      - ${BIND_VOLUMES}/vllm_node/models/Qwen2.5-7B-Instruct-GPTQ-Int8:/model
+      # - ${BIND_VOLUMES}/vllm_node/models/Qwen2.5-7B-AWQ:/model
+      # - ${BIND_VOLUMES}/vllm_node/models/google/gemma-3-4b-it:/model
+      # - ${BIND_VOLUMES}/vllm_node/models/Mistral-Nemo-Instruct-2407-quantized:/model
+      # - ${BIND_VOLUMES}/vllm_node/models/unsloth/unsloth-gemma-3-4b-it:/model
+      # - ${BIND_VOLUMES}/vllm_node/models/google/v4_gemma3_4b_lorugec:/lora/gec-adapter
+      # - ${BIND_VOLUMES}/vllm_node/models/Mistral-Nemo-4bit:/model
+      # - ${BIND_VOLUMES}/vllm_node/models/Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4:/model
+    networks:
+      vllm_network:
+        ipv4_address: ${IP_VLLM}
+    command: >
+      --model /model
+      --quantization gptq_marlin
+      --dtype float16
+      --gpu-memory-utilization 0.94
+      --max-model-len 12288
+      --max-num-seqs 4
+      --max-num-batched-tokens 2048
+      --enable-prefix-caching
+      --disable-log-requests
+      --disable-log-stats
+      --enable-auto-tool-choice
+      --tool-call-parser hermes
+      --enable-chunked-prefill
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+networks:
+  vllm_network:
+    name: vllm_network
+    driver: bridge
+    external: true

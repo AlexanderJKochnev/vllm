@@ -7,7 +7,7 @@
 6. Qwen2.5-7B-Instruct-GPTQ-Int8
 7. uvx modelscope download --model Qwen2.5-7B-Instruct-GPTQ-Int8 --local_dir /mnt/hdd_data/@named_volumes/vllm_node/models/Qwen2.5-7B-Instruct-GPTQ-Int8 --max-workers 8
 
-# через hg
+# через hg ВЫПОЛНЯТЬ ПОД su
 1. uv tool install huggingface_hub[cli]
 2. export PATH="/root/.local/bin:$PATH"
 3. hf auth 
@@ -22,3 +22,8 @@ hf download google/gemma-3-4b-it \
 
 hf download RedHatAI/gemma-3-4b-it-quantized.w4a16 \
   --local-dir /mnt/hdd_data/@named_volumes/vllm_node/models/google/gemma-3-4b-it-quantized.w4a16
+
+# gemma-3-4b-it-FP8-Dynamic 
+hf download RedHatAI/gemma-3-4b-it-FP8-dynamic \
+  --local-dir /mnt/hdd_data/@named_volumes/vllm_node/models/google/gemma-3-4b-it-FP8-dynamic
+
