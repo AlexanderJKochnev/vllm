@@ -24,6 +24,6 @@ hf download RedHatAI/gemma-3-4b-it-quantized.w4a16 \
   --local-dir /mnt/hdd_data/@named_volumes/vllm_node/models/google/gemma-3-4b-it-quantized.w4a16
 
 # gemma-3-4b-it-FP8-Dynamic 
-hf download RedHatAI/gemma-3-4b-it-FP8-dynamic \
-  --local-dir /mnt/hdd_data/@named_volumes/vllm_node/models/google/gemma-3-4b-it-FP8-dynamic
+hf download google/gemma-3-4b-it \
+  --local-dir /mnt/hdd_data/@named_volumes/vllm_node/models/google/gemma-3-4b-it
 

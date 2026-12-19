@@ -36,7 +36,7 @@ services:
       --model /model
       --dtype auto
       --gpu-memory-utilization 0.94
-      --max-model-len 32768
+      --max-model-len 16080
       --max-num-seqs 8
       --max-num-batched-tokens 4096
       --enable-prefix-caching
