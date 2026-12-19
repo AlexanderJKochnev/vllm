@@ -43,6 +43,7 @@ services:
       --disable-log-requests
       --disable-log-stats
       --enable-chunked-prefill
+      --limit-mm-per-prompt '{"image": 0}'
     deploy:
       resources:
         reservations:
